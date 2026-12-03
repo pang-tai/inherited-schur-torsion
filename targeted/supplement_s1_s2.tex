@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{booktabs}
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplementary tables}\\[.7em]
+An inherited Schur solver with certified discrete near-interface stresses in nonlinear torsion
+\end{center}
+
+\medskip
+\noindent\textbf{Table S1. Sequential retest of Schur and shared-factor block PCG.}
+Each time is a process CPU median in seconds over four repetitions.
+The linear phase includes the direction and inner upper bound at each outer evaluation, including the terminal call.
+The last column counts repeat pairs in which Schur has a smaller total CPU time.
+
+\smallskip
+\noindent\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{Linear CPU (s)} & \multicolumn{2}{c}{Total CPU (s)} & & \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Case & $n_\theta$ & DOFs & Target & Schur & PCG & Schur & PCG & Saving (\%) & Wins \\
+\midrule
+\texttt{new\_g0\_2} & 192 & 12,637 & 0.001 & 0.071 & 0.141 & 2.538 & 2.549 & 0.4 & 3/4 \\
+\texttt{new\_g1\_2} & 192 & 12,637 & 0.001 & 0.078 & 0.161 & 2.636 & 2.674 & 1.4 & 2/4 \\
+\texttt{new\_g2\_2} & 192 & 19,549 & 0.001 & 0.122 & 0.286 & 3.863 & 4.204 & 8.1 & 4/4 \\
+\texttt{new\_g2\_2} & 128 & 13,021 & 0.001 & 0.078 & 0.188 & 2.494 & 2.682 & 7.0 & 4/4 \\
+\texttt{new\_g2\_2} & 192 & 19,549 & 0.005 & 0.092 & 0.204 & 3.829 & 4.056 & 5.6 & 4/4 \\
+\bottomrule
+\end{tabular}
+\normalsize
+
+\bigskip
+\noindent\textbf{Table S2. Geometry and material parameters.}
+The input cases ending in 2 and 3 are the primary fields. Cases ending in 4 are additional fields.
+The coordinates $(c_x,c_y)$ locate the geometry and $r$ sets its scale.
+The geometry routines in the archive use the complete input values.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Case & Geometry & $c_x$ & $c_y$ & $r$ & $\chi$ & $\lambda$ & $s_q$ \\
+\midrule
+\texttt{new\_g0\_2} & Ellipse & -0.11035 & -0.00692 & 0.31733 & 2.24436 & 1.75906 & 1.00775 \\
+\texttt{new\_g0\_3} & Ellipse & 0.00168 & -0.04767 & 0.35172 & 2.33273 & 2.61159 & 1.00854 \\
+\texttt{new\_g0\_4} & Ellipse & -0.19048 & 0.00436 & 0.36234 & 2.29441 & 2.52572 & 1.05729 \\
+\texttt{new\_g1\_2} & Superellipse & 0.13878 & -0.12431 & 0.44382 & 2.22777 & 2.29310 & 1.13661 \\
+\texttt{new\_g1\_3} & Superellipse & 0.17636 & 0.09926 & 0.37239 & 2.40296 & 2.37765 & 1.10844 \\
+\texttt{new\_g1\_4} & Superellipse & -0.10359 & 0.08609 & 0.43580 & 2.55184 & 2.28476 & 1.03967 \\
+\texttt{new\_g2\_2} & Twin inclusions & -0.01161 & -0.06463 & 0.38778 & 2.09668 & 2.02834 & 1.11744 \\
+\texttt{new\_g2\_3} & Twin inclusions & -0.14771 & 0.09661 & 0.37845 & 2.35368 & 2.02066 & 0.86950 \\
+\texttt{new\_g2\_4} & Twin inclusions & -0.05592 & 0.10613 & 0.32913 & 2.58621 & 2.69366 & 0.90062 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

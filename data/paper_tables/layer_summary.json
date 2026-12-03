@@ -1,0 +1,10 @@
+{
+  "configurations": 18,
+  "runs": 144,
+  "change_pct_min": 3.1471674845397906,
+  "change_pct_max": 4.331708050877013,
+  "positive_lower_count": 144,
+  "covered_count": 144,
+  "median_width_pct": 5.5920008599823365,
+  "max_reference_bound": 4.1351065369397964e-14
+}

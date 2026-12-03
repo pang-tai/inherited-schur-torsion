@@ -1,0 +1,15 @@
+{
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 21:00:12) [Clang 16.0.6 ]",
+  "platform": "macOS-15.5-x86_64-i386-64bit",
+  "machine": "x86_64",
+  "geos": "3.13.1",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "pandas": "2.3.1",
+    "torch": "2.5.1",
+    "shapely": "2.1.2",
+    "threadpoolctl": "3.5.0",
+    "matplotlib": "3.10.0"
+  }
+}

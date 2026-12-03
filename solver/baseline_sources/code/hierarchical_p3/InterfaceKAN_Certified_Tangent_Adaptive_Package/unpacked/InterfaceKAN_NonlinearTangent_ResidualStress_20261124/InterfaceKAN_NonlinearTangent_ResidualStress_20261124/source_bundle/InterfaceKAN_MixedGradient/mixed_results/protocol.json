@@ -1,0 +1,45 @@
+{
+  "seeds": [
+    112,
+    113,
+    114
+  ],
+  "train_pools": [
+    [
+      4,
+      5,
+      34,
+      35,
+      64,
+      65
+    ],
+    [
+      12,
+      13,
+      42,
+      43,
+      72,
+      73
+    ]
+  ],
+  "ood_seed": 20261124731,
+  "ood_count": 12,
+  "steps": [
+    0.001,
+    0.005
+  ],
+  "directions": [
+    "raw",
+    "implicit",
+    "mix025",
+    "mix1",
+    "compatible",
+    "twin_compatible"
+  ],
+  "stale_steps": [
+    0,
+    10,
+    30
+  ],
+  "note": "Fixed candidates; original Adam only for checkpoints and staleness trajectory. No mixed Adam training. All stress diagnostics developmental."
+}

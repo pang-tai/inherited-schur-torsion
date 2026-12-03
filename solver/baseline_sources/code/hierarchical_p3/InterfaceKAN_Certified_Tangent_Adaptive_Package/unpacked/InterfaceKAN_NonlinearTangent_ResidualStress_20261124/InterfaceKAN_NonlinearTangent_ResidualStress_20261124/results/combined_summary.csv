@@ -1,0 +1,9 @@
+experiment,mesh,n,same_space_transfer_rel_mean,same_space_transfer_cos_mean,full_error_est_rel_mean,full_error_est_cos_mean,error_after_estimator_ratio_mean,tangent_dof_mean,tangent_solve_ms_mean,method,step_0p001_mean_delta_pp,step_0p005_mean_delta_pp,step_0p005_sd_pp,shape,goal_same_material_cos,goal_train_to_ood_cos,raw_train_to_ood_cos,goal_positive_fraction,raw_positive_fraction
+P2 tangent transfer,12,36,0.059461973320037144,0.9994508547880275,0.21255059677016225,0.98197784430309,0.21255059677016225,529.0,0.8103338611110056,,,,,,,,,,
+P2 tangent transfer,16,36,0.06037789079855186,0.999387982344375,0.20858634654815397,0.9822390264489638,0.20858634654815397,614.3333333333334,0.9401460277776915,,,,,,,,,,
+P2 goal full90 one-step,"P2 12,1; P2 ref 24,2",72,,,,,,,,Compatible,-0.08382823323921107,-0.40344898416355607,0.4342619811367803,,,,,,
+P2 goal full90 one-step,"P2 12,1; P2 ref 24,2",72,,,,,,,,P2TangentGoal,-0.07190143455734598,-0.2278477094139139,1.2071861315584491,,,,,,
+P2 goal full90 one-step,"P2 12,1; P2 ref 24,2",72,,,,,,,,Raw,-0.07424193680482156,-0.35749630868018406,0.35286418028441735,,,,,,
+Gradient transfer alignment,training 90 -> OOD oracle,12,,,,,,,,,,,,0.0,0.9953819119054609,-0.06348378327011811,0.338756374616555,0.4166666666666667,1.0
+Gradient transfer alignment,training 90 -> OOD oracle,12,,,,,,,,,,,,1.0,0.990064072660331,-0.2750149401932918,0.2848317839556257,0.16666666666666666,0.9166666666666666
+Gradient transfer alignment,training 90 -> OOD oracle,12,,,,,,,,,,,,2.0,0.9940848779050402,0.5640522379598332,0.12565289578723082,0.8333333333333334,0.8333333333333334

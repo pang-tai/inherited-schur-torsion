@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "wall": 18.290947125002276,
+  "dof": 19549,
+  "coarse_dof": 8433,
+  "qmin": 0.11174415690660094,
+  "qmax": 1.1174415690660093,
+  "contrast": 10.0,
+  "prep_cpu": 1.4304290000000006,
+  "coarse_cpu": 1.1790690000000006,
+  "coarse_bound": 0.005193149030236539,
+  "audit": [
+    {
+      "file": "10_0_schur.npz",
+      "actual_error": 1.2203471607502408e-05,
+      "actual_relative_error": 2.034422260167289e-05,
+      "exact_tangent_bound": 0.00027121863018637524
+    },
+    {
+      "file": "10_0_block_pcg.npz",
+      "actual_error": 2.2173564303418923e-05,
+      "actual_relative_error": 3.6965213061497545e-05,
+      "exact_tangent_bound": 0.0004534654842424137
+    },
+    {
+      "file": "10_1_block_pcg.npz",
+      "actual_error": 2.2173564303418923e-05,
+      "actual_relative_error": 3.6965213061497545e-05,
+      "exact_tangent_bound": 0.0004534654842424137
+    },
+    {
+      "file": "10_1_schur.npz",
+      "actual_error": 1.2203471607502408e-05,
+      "actual_relative_error": 2.034422260167289e-05,
+      "exact_tangent_bound": 0.00027121863018637524
+    },
+    {
+      "file": "10_2_schur.npz",
+      "actual_error": 1.2203471607502408e-05,
+      "actual_relative_error": 2.034422260167289e-05,
+      "exact_tangent_bound": 0.00027121863018637524
+    },
+    {
+      "file": "10_2_block_pcg.npz",
+      "actual_error": 2.2173564303418923e-05,
+      "actual_relative_error": 3.6965213061497545e-05,
+      "exact_tangent_bound": 0.0004534654842424137
+    },
+    {
+      "file": "10_3_block_pcg.npz",
+      "actual_error": 2.2173564303418923e-05,
+      "actual_relative_error": 3.6965213061497545e-05,
+      "exact_tangent_bound": 0.0004534654842424137
+    },
+    {
+      "file": "10_3_schur.npz",
+      "actual_error": 1.2203471607502408e-05,
+      "actual_relative_error": 2.034422260167289e-05,
+      "exact_tangent_bound": 0.00027121863018637524
+    }
+  ],
+  "exact_interlevel": 0.019233814391227917,
+  "active_block_diff": 1.1368683772161603e-13,
+  "reference_bound": 6.254695234901846e-14,
+  "reference_relative_residual": 1.2846525137383783e-12
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "KAN_weakPINN",
+  "seed": 114,
+  "parameters": 7191,
+  "steps": 1100,
+  "lr": 0.002,
+  "training_s": 14.16284023300068,
+  "best_val_MSE": 3.202144580427557e-05,
+  "best_step": 900
+}

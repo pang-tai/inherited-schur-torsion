@@ -1,0 +1,31 @@
+{
+  "case": "new_g2_2",
+  "mesh_nt": 192,
+  "target": 0.001,
+  "band": 0.1,
+  "quadrature": "8 x 8 Gauss\u2013Duffy",
+  "initial": "archived KAN checkpoint 115 plus two P2 Newton steps",
+  "inner_eta": 0.1,
+  "contrasts": [
+    [
+      "base",
+      null
+    ],
+    [
+      "5",
+      5.0
+    ],
+    [
+      "10",
+      10.0
+    ]
+  ],
+  "repeats": 4,
+  "threads": 1,
+  "method_order": "alternate AB/BA",
+  "contrast_order": "cyclic across repeats",
+  "platform": "macOS-15.5-x86_64-i386-64bit",
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 21:00:12) [Clang 16.0.6 ]",
+  "timing": "process CPU, including preparation and online certification",
+  "memory": "peak worker RSS, including shared preparation"
+}

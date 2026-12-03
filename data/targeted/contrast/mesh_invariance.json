@@ -1,0 +1,20 @@
+[
+  {
+    "contrast": 2.0966793563786985,
+    "geometry_phase_band_sha256": "bcb18ad99b8eb68e361e6ae2930b411b00284955c86cc506ee7b85f9b4c7678e",
+    "elements": 4600,
+    "selected_nodes": 132109
+  },
+  {
+    "contrast": 5.0,
+    "geometry_phase_band_sha256": "bcb18ad99b8eb68e361e6ae2930b411b00284955c86cc506ee7b85f9b4c7678e",
+    "elements": 4600,
+    "selected_nodes": 132109
+  },
+  {
+    "contrast": 10.0,
+    "geometry_phase_band_sha256": "bcb18ad99b8eb68e361e6ae2930b411b00284955c86cc506ee7b85f9b4c7678e",
+    "elements": 4600,
+    "selected_nodes": 132109
+  }
+]

@@ -1,0 +1,115 @@
+\begin{table}[!htbp]
+\centering
+\caption{Sequential retest of Schur and shared-factor block PCG. Each time is a process CPU median in seconds over four repetitions. The linear phase includes the direction and inner upper bound at each outer evaluation, including the terminal call. The last column counts repeat pairs in which Schur has a smaller total CPU time.}
+\label{tab:app-retest}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{Linear CPU (s)} & \multicolumn{2}{c}{Total CPU (s)} & & \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Case & $n_\theta$ & DOFs & Target & Schur & PCG & Schur & PCG & Saving (\%) & Wins \\
+\midrule
+\texttt{new\_g0\_2} & 192 & 12,637 & 0.001 & 0.071 & 0.141 & 2.538 & 2.549 & 0.4 & 3/4 \\
+\texttt{new\_g1\_2} & 192 & 12,637 & 0.001 & 0.078 & 0.161 & 2.636 & 2.674 & 1.4 & 2/4 \\
+\texttt{new\_g2\_2} & 192 & 19,549 & 0.001 & 0.122 & 0.286 & 3.863 & 4.204 & 8.1 & 4/4 \\
+\texttt{new\_g2\_2} & 128 & 13,021 & 0.001 & 0.078 & 0.188 & 2.494 & 2.682 & 7.0 & 4/4 \\
+\texttt{new\_g2\_2} & 192 & 19,549 & 0.005 & 0.092 & 0.204 & 3.829 & 4.056 & 5.6 & 4/4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Geometry and material parameters. The input cases ending in 2 and 3 are the primary fields. Cases ending in 4 are additional fields. The coordinates $(c_x,c_y)$ locate the geometry and $r$ sets its scale. The geometry routines in the archive use the complete input values.}
+\label{tab:app-materials}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Case & Geometry & $c_x$ & $c_y$ & $r$ & $\chi$ & $\lambda$ & $s_q$ \\
+\midrule
+\texttt{new\_g0\_2} & Ellipse & -0.11035 & -0.00692 & 0.31733 & 2.24436 & 1.75906 & 1.00775 \\
+\texttt{new\_g0\_3} & Ellipse & 0.00168 & -0.04767 & 0.35172 & 2.33273 & 2.61159 & 1.00854 \\
+\texttt{new\_g0\_4} & Ellipse & -0.19048 & 0.00436 & 0.36234 & 2.29441 & 2.52572 & 1.05729 \\
+\texttt{new\_g1\_2} & Superellipse & 0.13878 & -0.12431 & 0.44382 & 2.22777 & 2.29310 & 1.13661 \\
+\texttt{new\_g1\_3} & Superellipse & 0.17636 & 0.09926 & 0.37239 & 2.40296 & 2.37765 & 1.10844 \\
+\texttt{new\_g1\_4} & Superellipse & -0.10359 & 0.08609 & 0.43580 & 2.55184 & 2.28476 & 1.03967 \\
+\texttt{new\_g2\_2} & Twin inclusions & -0.01161 & -0.06463 & 0.38778 & 2.09668 & 2.02834 & 1.11744 \\
+\texttt{new\_g2\_3} & Twin inclusions & -0.14771 & 0.09661 & 0.37845 & 2.35368 & 2.02066 & 0.86950 \\
+\texttt{new\_g2\_4} & Twin inclusions & -0.05592 & 0.10613 & 0.32913 & 2.58621 & 2.69366 & 0.90062 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[!htbp]
+\centering
+\caption{Interlevel stress intervals and coarse accuracy. The ellipse and twin-inclusion fields are \texttt{new\_g0\_2} and \texttt{new\_g2\_2}, respectively. Both use $n_\theta=128$ and a cubic relative target of $10^{-3}$. Panel (a) gives medians of four archived runs per initializer after two quadratic Newton updates. All intervals cover the independently computed increments. In panel (b), the terminal cubic field, its bound $B_H$ and the factor used to certify the coarse error stay fixed. Additional Newton steps update only the quadratic field. The radius-to-center ratio is $(b_h+B_H)/s$, with center $s=\|S_H(Pv_h-v_H)\|_2$. A ratio below one gives a positive lower endpoint. Relative width is the interval width divided by the reference increment.}
+\label{tab:app-layer}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textit{(a) Fixed coarse step count}} \\
+Case & Initial value & $b_h$ & Fine relative bound & Lower end & Upper end & Positive \\
+\midrule
+Ellipse & KAN & $4.855\times10^{-5}$ & $1.992\times10^{-4}$ & $6.562\times10^{-3}$ & $6.740\times10^{-3}$ & 4/4 \\
+Ellipse & Zero & $3.525\times10^{-2}$ & $1.789\times10^{-4}$ & 0 & $4.402\times10^{-2}$ & 0/4 \\
+Twin inclusions & KAN & $4.557\times10^{-5}$ & $1.218\times10^{-4}$ & $7.677\times10^{-3}$ & $7.812\times10^{-3}$ & 4/4 \\
+Twin inclusions & Zero & $4.761\times10^{-2}$ & $2.175\times10^{-4}$ & 0 & $5.686\times10^{-2}$ & 0/4 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{(b) Fixed cubic field and bound}} \\
+Case & Coarse steps & $b_h$ & $B_H$ & Radius/center & Lower end & Rel. width (\%) \\
+\midrule
+Ellipse & 2 & $3.525\times10^{-2}$ & $3.618\times10^{-5}$ & 4.043 & 0 & 661.84 \\
+Ellipse & 3 & $1.327\times10^{-4}$ & $3.618\times10^{-5}$ & 0.025 & $6.484\times10^{-3}$ & 5.08 \\
+Ellipse & 4 & $2.991\times10^{-9}$ & $3.618\times10^{-5}$ & 0.005 & $6.612\times10^{-3}$ & 1.09 \\
+Twin inclusions & 2 & $4.761\times10^{-2}$ & $3.893\times10^{-5}$ & 5.176 & 0 & 734.04 \\
+Twin inclusions & 3 & $2.559\times10^{-4}$ & $3.893\times10^{-5}$ & 0.038 & $7.452\times10^{-3}$ & 7.61 \\
+Twin inclusions & 4 & $8.944\times10^{-9}$ & $3.893\times10^{-5}$ & 0.005 & $7.704\times10^{-3}$ & 1.01 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\clearpage
+\begin{table}[!htbp]
+\centering
+\caption{Shared-factor solver comparison across material contrasts. The twin-inclusion mesh has 19,549 cubic degrees of freedom ($n_\theta=192$). Only the material contrast $\chi$ varies. All 24 runs meet the $10^{-3}$ relative stress target and pass the offline bound and interval audits. The linear phase includes inner bound evaluation and the terminal call. Peak RSS includes common preparation. Panel (a) gives medians of four runs per method. Effectivity is the median of the bound divided by the observed stress error. Panel (b) shows the run order and observed reductions within each pair. A positive reduction indicates lower CPU for Schur. Reductions use unrounded times.}
+\label{tab:app-contrast}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}rllrrrrrr@{}}
+\toprule
+\multicolumn{9}{@{}l}{\textit{(a) Per-method medians}} \\
+$\chi$ & Method & Total CPU (s) & Linear CPU (s) & Inner steps & Peak RSS (MiB) & Rel. cert. & Rel. error & Effectivity \\
+\midrule
+2.097 & Schur & 3.913 & 0.118 & 31 & 850.3 & $1.250\times10^{-4}$ & $2.681\times10^{-5}$ & 4.66 \\
+2.097 & Block PCG & 4.063 & 0.284 & 92 & 845.2 & $2.351\times10^{-4}$ & $3.203\times10^{-5}$ & 7.34 \\
+5 & Schur & 3.929 & 0.116 & 30 & 862.8 & $3.147\times10^{-4}$ & $2.387\times10^{-5}$ & 13.18 \\
+5 & Block PCG & 4.041 & 0.311 & 101 & 851.8 & $5.202\times10^{-4}$ & $3.838\times10^{-5}$ & 13.55 \\
+10 & Schur & 3.943 & 0.116 & 30 & 845.2 & $4.534\times10^{-4}$ & $2.034\times10^{-5}$ & 22.28 \\
+10 & Block PCG & 4.119 & 0.306 & 100 & 853.5 & $7.579\times10^{-4}$ & $3.697\times10^{-5}$ & 20.49 \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{(b) Sequential timing pairs}} \\
+$\chi$ & Pair & First & Schur lin. (s) & PCG lin. (s) & Schur tot. (s) & PCG tot. (s) & Lin. saving (\%) & Total saving (\%) \\
+\midrule
+2.097 & 1 & Schur & 0.117 & 0.282 & 3.884 & 4.498 & 58.69 & 13.64 \\
+2.097 & 2 & Block PCG & 0.119 & 0.281 & 3.942 & 3.965 & 57.74 & 0.56 \\
+2.097 & 3 & Schur & 0.118 & 0.290 & 3.947 & 4.058 & 59.31 & 2.75 \\
+2.097 & 4 & Block PCG & 0.118 & 0.287 & 3.866 & 4.068 & 58.72 & 4.96 \\
+5 & 1 & Schur & 0.113 & 0.312 & 3.810 & 4.056 & 63.78 & 6.07 \\
+5 & 2 & Block PCG & 0.116 & 0.311 & 4.035 & 4.027 & 62.81 & -0.19 \\
+5 & 3 & Schur & 0.116 & 0.311 & 3.823 & 4.016 & 62.85 & 4.82 \\
+5 & 4 & Block PCG & 0.117 & 0.306 & 4.142 & 4.262 & 61.83 & 2.79 \\
+10 & 1 & Schur & 0.118 & 0.304 & 3.967 & 4.606 & 61.08 & 13.88 \\
+10 & 2 & Block PCG & 0.114 & 0.309 & 3.801 & 4.053 & 63.09 & 6.22 \\
+10 & 3 & Schur & 0.115 & 0.302 & 4.290 & 4.092 & 61.92 & -4.82 \\
+10 & 4 & Block PCG & 0.118 & 0.314 & 3.919 & 4.146 & 62.56 & 5.48 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

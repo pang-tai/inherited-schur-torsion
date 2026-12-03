@@ -1,0 +1,11 @@
+{
+  "method": "KAN_weakPINN Adam",
+  "seed": 118,
+  "parameters": 7191,
+  "steps": 1100,
+  "learning_rate": 0.002,
+  "batch_fields": 4,
+  "training_seconds": 10.169064547999824,
+  "best_validation_mse": 2.6467363568372093e-05,
+  "best_step": 1100
+}

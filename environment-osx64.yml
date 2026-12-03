@@ -1,0 +1,17 @@
+name: cmame-osx64
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - https://conda.anaconda.org/conda-forge/osx-64/python-3.12.2-h9f0c242_0_cpython.conda
+  - https://repo.anaconda.com/pkgs/main/osx-64/numpy-1.26.4-py312h7d6adbd_0.conda
+  - https://repo.anaconda.com/pkgs/main/osx-64/scipy-1.13.1-py312hff39f35_0.conda
+  - https://repo.anaconda.com/pkgs/main/osx-64/pandas-2.3.1-py312hebe84f7_0.conda
+  - https://repo.anaconda.com/pkgs/main/osx-64/pytorch-2.5.1-cpu_openblas_py312ha2d39c5_3.conda
+  - https://repo.anaconda.com/pkgs/main/osx-64/libtorch-2.5.1-cpu_openblas_h87ba575_3.conda
+  - https://repo.anaconda.com/pkgs/main/osx-64/threadpoolctl-3.5.0-py312h8e4b320_0.conda
+  - https://repo.anaconda.com/pkgs/main/osx-64/matplotlib-3.10.0-py312hecd8cb5_0.conda
+  - https://repo.anaconda.com/pkgs/main/osx-64/matplotlib-base-3.10.0-py312h919b35b_0.conda
+  - pip
+  - pip:
+      - shapely==2.1.2

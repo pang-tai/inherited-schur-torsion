@@ -1,0 +1,47 @@
+{
+  "host": "x86_64",
+  "os": [
+    "15.5",
+    [
+      "",
+      "",
+      ""
+    ],
+    "x86_64"
+  ],
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 21:00:12) [Clang 16.0.6 ]",
+  "conditions": [
+    [
+      "new_g0_2",
+      192,
+      0.001
+    ],
+    [
+      "new_g1_2",
+      192,
+      0.001
+    ],
+    [
+      "new_g2_2",
+      192,
+      0.001
+    ],
+    [
+      "new_g2_2",
+      128,
+      0.001
+    ],
+    [
+      "new_g2_2",
+      192,
+      0.005
+    ]
+  ],
+  "repeats": 4,
+  "threads": 1,
+  "order": [
+    "Schur then block PCG",
+    "block PCG then Schur"
+  ],
+  "scheduling": "One fresh worker at a time. Audit after all timed processes."
+}
